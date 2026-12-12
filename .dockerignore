@@ -1,0 +1,9 @@
+.git
+.claude
+data/raw
+data/clean/rejects.csv
+data/clean/import_report.json
+logs
+**/__pycache__
+.pytest_cache
+*.ipynb

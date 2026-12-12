@@ -21,7 +21,7 @@ yes/no class, and the reasons (see [`A5.md`](A5.md) Part 1).
 
 | Stage | Assignment | Check | Notes |
 |---|---|---|---|
-| 04 Serve | A5 | not started | Spec in `A5.md` Part 1; decisions: new app, A4 model unchanged, Parquet, model + data copied into the image. |
+| 04 Serve | A5 | pass (script) | 71 tests pass incl. feature parity; /predict served from Docker. Decisions: A2 app extended, A4 model unchanged, Parquet, model + data copied into the image. |
 
 ## Open questions
 
