@@ -1,7 +1,7 @@
 """Address normalising: the same function cleans PLUTO addresses (import) and request addresses (lookup)."""
 import pytest
 
-from src.address import normalize_street, parse_address
+from src.address import normalize_street, parse_address, queens_hyphen_variant
 
 
 @pytest.mark.parametrize("raw, key", [
@@ -32,3 +32,15 @@ def test_parse_address_splits_street_and_zip(raw, key, zipcode):
 
 def test_empty_address_gives_an_empty_key():
     assert parse_address("   ,  NY") == ("", None)
+
+
+@pytest.mark.parametrize("key, variant", [
+    ("17029 93 AVENUE", "170-29 93 AVENUE"),   # Queens numbers: block part, hyphen, 2-digit house part
+    ("8022 255 STREET", "80-22 255 STREET"),
+    ("4714 211 STREET", "47-14 211 STREET"),
+    ("47-14 211 STREET", None),                 # already hyphenated
+    ("100 RIVERSIDE WALK", None),               # 3 digits: an ordinary house number
+    ("123456 MAIN STREET", None),               # 6 digits: not a Queens number
+])
+def test_queens_hyphen_variant(key, variant):
+    assert queens_hyphen_variant(key) == variant

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.address import parse_address
+from src.address import parse_address, queens_hyphen_variant
 
 
 class LotStore:
@@ -18,6 +18,8 @@ class LotStore:
     def find(self, address: str, bbl: int | None = None) -> list[dict]:
         """Every lot matching the address (and its ZIP / bbl, when given): 0, 1 or several."""
         key, zipcode = parse_address(address)
+        if key not in self._by_key:                      # as written first; then '17029' as '170-29'
+            key = queens_hyphen_variant(key) or key
         rows = self.lots.iloc[self._by_key.get(key, [])]
         if zipcode:
             rows = rows[rows["zipcode"] == zipcode]

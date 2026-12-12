@@ -39,3 +39,13 @@ def parse_address(text: str) -> tuple[str, str | None]:
         found = _TRAILING_ZIP.search(s)
         street = s[:found.start()] if found else s
     return normalize_street(street), (found.group(1) if found else None)
+
+
+_QUEENS_NUMBER = re.compile(r"^(\d{2,3})(\d{2})(?= )")
+
+
+def queens_hyphen_variant(key: str) -> str | None:
+    """Queens house numbers are '<cross street>-<house>' (170-29); sales and people often
+    drop the hyphen (17029). For a 4-5 digit number, give the hyphenated form; else None."""
+    m = _QUEENS_NUMBER.match(key)
+    return f"{m.group(1)}-{m.group(2)}{key[m.end():]}" if m else None
