@@ -1,0 +1,13 @@
+# Pinned to the versions artifacts/model.joblib was saved with (A4), so it loads identically.
+scikit-learn==1.9.0
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.0
+joblib==1.5.3
+pyarrow==23.0.1
+fastapi==0.168.0
+pydantic==2.13.4
+uvicorn==0.40.0
+# tests
+pytest==9.0.3
+httpx==0.28.1
